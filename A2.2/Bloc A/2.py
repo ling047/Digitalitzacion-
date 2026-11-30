@@ -1,7 +1,8 @@
-d = {'marca': 'Seat', 'model': 'Ibiza', 'any': 2019, 'color': 'vermell'}
+cotxe = {"marca": "Seat", "model": "Ibiza", "any": 2019}
 
-print(d)
-d['any']=2020
-model = d.pop('model')   
+cotxe["color"] = "vermell"   # afegir
+cotxe["any"] = 2020          # modificar
+model = cotxe.pop("model")   # eliminar i retornar el valor
+
 print(model)
-print(d)
+print(cotxe)
