@@ -1,9 +1,7 @@
-#Demana una paraula i crea un diccionari amb les vegades que apareix cada lletra. Les majúscules i les minúscules compten igual.
-a=input("Introdueix una paraula: ")
-d={}
-for i in a:
-    if i in d:
-        d[i]+=1
-    else:
-        d[i]=1
-print(d)
+paraula = input("Introdueix una paraula: ").lower()
+
+comptador = {}
+for lletra in paraula:
+    comptador[lletra] = comptador.get(lletra, 0) + 1
+
+print(comptador)

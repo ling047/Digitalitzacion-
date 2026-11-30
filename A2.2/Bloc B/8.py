@@ -1,8 +1,12 @@
 preus = {'motxilla': 45, 'llapis': 1, 'calculadora': 25}
 
-#crea un diccionari nou només amb els productes que costen més de 20 €. Fes-ho amb un bucle i després amb una comprensió.
-d={}
+# Amb un bucle
+cars = {}
 for producte, preu in preus.items():
     if preu > 20:
-        d[producte] = preu
-print(d)
+        cars[producte] = preu
+print(cars)
+
+# Amb una comprensió
+cars2 = {k: v for k, v in preus.items() if v > 20}
+print(cars2)
