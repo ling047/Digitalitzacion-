@@ -1,26 +1,32 @@
+
 inventari = {
     'poma': {'preu': 0.5, 'estoc': 40},
     'pera': {'preu': 0.75, 'estoc': 25},
     'kiwi': {'preu': 1.0, 'estoc': 0},
 }
 
-# vendre
-for producte, quantitat in [('poma', 10), ('kiwi', 1), ('pinya', 1)]:
+def vendre(inventari, producte, quantitat):
     if producte in inventari and inventari[producte]['estoc'] >= quantitat:
         inventari[producte]['estoc'] -= quantitat
-        print(True)
+        return True
     else:
-        print(False)
+        return False
 
-# valor_total
-total = 0
-for p in inventari.values():
-    total += p['preu'] * p['estoc']
-print(total)
+def valor_total(inventari):
+    total = 0
+    for p in inventari.values():
+        total += p['preu'] * p['estoc']
+    return total
 
-# sense_estoc
-sense_estoc = []
-for nom, p in inventari.items():
-    if p['estoc'] == 0:
-        sense_estoc.append(nom)
-print(sense_estoc)
+def sense_estoc(inventari):
+    productes = []
+    for nom, p in inventari.items():
+        if p['estoc'] == 0:
+            productes.append(nom)
+    return productes
+
+print(vendre(inventari, 'poma', 10))
+print(vendre(inventari, 'kiwi', 1))
+print(vendre(inventari, 'pinya', 1))
+print(valor_total(inventari))
+print(sense_estoc(inventari))
